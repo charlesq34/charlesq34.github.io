@@ -6,11 +6,12 @@
   --line: #e4e4e0;
   --underline: #c9c9c4;
   --accent: #e4572e;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
+/* Without JS the page follows the system setting; the toggle sets data-theme. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0f1012;
     --text: #ededea;
     --text-soft: #b9b9b6;
@@ -18,7 +19,19 @@
     --line: #26272b;
     --underline: #45464c;
     --accent: #ff7a50;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1012;
+  --text: #ededea;
+  --text-soft: #b9b9b6;
+  --muted: #7d7d83;
+  --line: #26272b;
+  --underline: #45464c;
+  --accent: #ff7a50;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -37,9 +50,56 @@ body {
 }
 
 .page {
+  position: relative;
   max-width: 688px;
   margin: 0 auto;
   padding: 96px 24px 80px;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 28px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  background: var(--line);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .intro {
@@ -157,6 +217,10 @@ a:focus-visible {
   }
   .page {
     padding: 56px 22px 64px;
+  }
+  .theme-toggle {
+    top: 16px;
+    right: 12px;
   }
   .intro {
     flex-direction: column;
